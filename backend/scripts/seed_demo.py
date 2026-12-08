@@ -20,7 +20,7 @@ def seed():
             email = f"{role}@demo.local"
             if get_account(conn, email) is None:
                 ensure_account(conn, email, role, hash_password(PASSWORD))
-        dataset, _ = save_dataset(conn, "demo.csv", demo, "seed")
+        dataset, _, _ = save_dataset(conn, "demo.csv", demo, "seed")
         count = conn.execute(select(func.count()).select_from(accounts)).scalar_one()
     return {"accounts": count, "dataset_id": dataset["id"], "size": len(demo),
             "checksum": dataset["checksum"]}

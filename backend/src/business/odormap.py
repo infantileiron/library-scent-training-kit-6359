@@ -13,6 +13,8 @@ def distances(a, b):
 
 class OdorMap:
     def __init__(self, reference):
+        if len(reference) < 2:
+            raise ValueError("独立参考香液不足，无法建立二维香型地图")
         self.center = reference.mean(axis=0)
         self.scale = reference.std(axis=0)
         self.scale[self.scale < 1e-9] = 1.0
@@ -46,4 +48,7 @@ class OdorMap:
     def holdout_stress(self, observations):
         actual = distances(observations, self.landmarks)
         projected = distances(self.project(observations), self.coordinates)
-        return float(np.linalg.norm(actual - projected) / np.linalg.norm(actual))
+        norm = np.linalg.norm(actual)
+        if norm == 0:
+            return 0.0
+        return float(np.linalg.norm(actual - projected) / norm)

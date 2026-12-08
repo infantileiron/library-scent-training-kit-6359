@@ -58,6 +58,6 @@ def persist_upload(raw, name, email):
     if not name:
         raise HTTPException(422, "Dataset name is blank")
     with engine.begin() as conn:
-        dataset, created = save_dataset(conn, name, rows, email)
-    return JSONResponse({"dataset": jsonable_encoder(dataset), "created": created},
+        dataset, created, match = save_dataset(conn, name, rows, email)
+    return JSONResponse({"dataset": jsonable_encoder(dataset), "created": created, "match": match},
                         status_code=201 if created else 200)
